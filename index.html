@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.groq.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Personal AI | Groq Chat</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head><body>
+<header><div class="brand"><span class="logo">✦</span><div>Personal AI<small>Your everyday assistant</small></div></div><button id="settings" type="button">Settings</button></header>
+<main><section id="setup" aria-label="Connection settings"><h2>Connect your AI</h2><p>Enter a fresh Groq API key. It stays in this tab's memory until you disconnect or reload. Your messages are sent to Groq.</p><label for="key">Groq API key</label><div class="keyrow"><input type="password" id="key" placeholder="Enter API key" autocomplete="off" spellcheck="false"><button id="connect">Connect</button></div><a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Manage API keys ↗</a><label for="model">Model</label><select id="model"><option value="openai/gpt-oss-20b">GPT-OSS 20B — Fast</option><option value="openai/gpt-oss-120b">GPT-OSS 120B — Advanced</option></select><button id="disconnect" hidden>Disconnect</button><p id="connection" role="status">Not connected</p></section>
+<div class="toolbar"><span id="indicator">● Offline</span><div><button id="export">Export</button> <button id="clear">New chat</button></div></div>
+<section id="messages" aria-live="polite" aria-label="Conversation"><div id="welcome"><div class="hero">✦</div><h1>What can I help with?</h1><p>Ask in English, Hindi or Hinglish.</p><div class="suggestions"><button data-prompt="Explain a difficult topic in simple Hinglish. Ask me which topic.">Learn something</button><button data-prompt="Help me write a professional email. Ask for the details.">Write an email</button><button data-prompt="Help me create a realistic daily study plan.">Plan my day</button><button data-prompt="Help me debug some code. Ask me to share it.">Coding help</button></div></div></section>
+<div id="error" role="alert" hidden></div><form id="composer"><textarea id="prompt" rows="2" placeholder="Ask anything..." aria-label="Your message" maxlength="16000" required></textarea><button id="send" type="submit" disabled>Send ↑</button><button id="stop" type="button" hidden>Stop</button></form><p class="note">AI can make mistakes. Verify important information. Chat is kept only in this tab.</p>
+</main></body></html>

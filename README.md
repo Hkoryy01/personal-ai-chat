@@ -1,4 +1,4 @@
-# Personal AI Chat
+# Lazy AI Chat
 
 A small, responsive, dependency-free chat interface for everyday questions, writing, learning and coding. Uses Groq's OpenAI-compatible API and GPT-OSS 20B or 120B, subject to your account's model availability.
 
@@ -13,3 +13,6 @@ Run python -m http.server 8000 in this folder and open http://localhost:8000. No
 
 ## Deployment
 GitHub Pages: Settings > Pages > Deploy from a branch > main > / (root).
+
+## Install Lazy AI on your phone
+Open the HTTPS GitHub Pages site in Chrome on Android and choose Install app or Add to Home screen in the browser menu. On iPhone use Safari > Share > Add to Home Screen. The app shell works offline after caching, but AI replies require internet and a Groq API key. This is a PWA, not a native APK.

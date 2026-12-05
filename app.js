@@ -2,7 +2,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const api = 'https://api.groq.com/openai/v1';
-const system = 'You are Personal AI, a helpful everyday assistant. Answer in the user\'s language (English, Hindi or Hinglish). Be direct, accurate, and useful. Explain uncertainty, avoid inventing facts, and be respectful of different views. Help with learning, writing, planning and coding. Never claim to have performed actions you cannot perform.';
+const system = 'You are Lazy AI, a helpful everyday assistant. Answer in the user\'s language (English, Hindi or Hinglish). Be direct, accurate, and useful. Explain uncertainty, avoid inventing facts, and be respectful of different views. Help with learning, writing, planning and coding. Never claim to have performed actions you cannot perform.';
 let key = '', history = [], controller = null, busy = false;
 function error(message) { $('error').textContent = message; $('error').hidden = !message; }
 function state() { $('indicator').textContent = key ? '● Connected' : '● Offline'; $('indicator').style.color = key ? '#79e0bd' : ''; $('send').disabled = !key || busy; $('stop').hidden = !busy; $('connect').disabled = busy; $('disconnect').hidden = !key; $('clear').disabled = busy; $('model').disabled = busy; }
@@ -22,7 +22,7 @@ $('connect').addEventListener('click', async () => {
 });
 $('disconnect').onclick=()=>{if(controller)controller.abort();key='';$('key').value='';$('connection').textContent='Not connected';state();};
 $('settings').onclick=()=>{$('setup').hidden=!$('setup').hidden;};
-function append(role,content){$('welcome').hidden=true; const el=document.createElement('article');el.className='message '+role;const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'YOU':'PERSONAL AI';const body=document.createElement('div');body.className='body';body.textContent=content;el.append(who,body);if(role==='assistant'){const copy=document.createElement('button');copy.type='button';copy.className='copy';copy.textContent='Copy';copy.onclick=async()=>{try{await navigator.clipboard.writeText(body.textContent);copy.textContent='Copied';}catch{error('Clipboard unavailable. Select and copy the message.');}};el.append(copy);}$('messages').append(el);el.scrollIntoView({block:'nearest'});return {el,body};}
+function append(role,content){$('welcome').hidden=true; const el=document.createElement('article');el.className='message '+role;const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'YOU':'LAZY AI';const body=document.createElement('div');body.className='body';body.textContent=content;el.append(who,body);if(role==='assistant'){const copy=document.createElement('button');copy.type='button';copy.className='copy';copy.textContent='Copy';copy.onclick=async()=>{try{await navigator.clipboard.writeText(body.textContent);copy.textContent='Copied';}catch{error('Clipboard unavailable. Select and copy the message.');}};el.append(copy);}$('messages').append(el);el.scrollIntoView({block:'nearest'});return {el,body};}
 $('composer').addEventListener('submit',async event=>{
  event.preventDefault();const content=$('prompt').value.trim();if(!content||busy||!key)return;
  error('');$('prompt').value='';busy=true;state();const user=append('user',content);const reply=append('assistant','Thinking…');controller=new AbortController();
@@ -33,6 +33,11 @@ $('composer').addEventListener('submit',async event=>{
 $('stop').onclick=()=>controller?.abort();
 $('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('composer').requestSubmit();}});
 $('clear').onclick=()=>{if(busy)return;if(history.length&&!confirm('Clear this conversation?'))return;history=[];document.querySelectorAll('.message').forEach(x=>x.remove());$('welcome').hidden=false;error('');};
-$('export').onclick=()=>{if(!history.length){error('No conversation to export.');return;}const content=history.map(m=>(m.role==='user'?'You':'Personal AI')+':\n'+m.content).join('\n\n');const url=URL.createObjectURL(new Blob([content],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='personal-ai-chat.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('export').onclick=()=>{if(!history.length){error('No conversation to export.');return;}const content=history.map(m=>(m.role==='user'?'You':'Lazy AI')+':\n'+m.content).join('\n\n');const url=URL.createObjectURL(new Blob([content],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='lazy-ai-chat.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});
+$('install').onclick=async()=>{if(!installPrompt)return;await installPrompt.prompt();installPrompt=null;$('install').hidden=true;};
+window.addEventListener('appinstalled',()=>{$('install').hidden=true;});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.prompt;$('prompt').focus();});state();
 })();
